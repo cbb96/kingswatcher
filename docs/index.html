@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4WD Supacentre Daily Price Tracker</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --card: #1c222b;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --amber: #f59e0b;
+      --green: #3fb950;
+      --blue: #58a6ff;
+      --red: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    header {
+      background: var(--panel); border-bottom: 1px solid var(--border);
+      padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 14px;
+      align-items: center; justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"] {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 14px; width: 240px;
+    }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--amber); color: #111; border-color: var(--amber); }
+
+    .summary {
+      max-width: 1280px; margin: 18px auto 0; padding: 0 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .stat-box {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+
+    .grid {
+      max-width: 1280px; margin: 18px auto 40px; padding: 0 20px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card.target_hit { border-color: var(--green); box-shadow: 0 0 0 1px rgba(63,185,80,0.3); }
+    .card.dropped { border-color: var(--blue); }
+    .card-head { display: flex; gap: 12px; align-items: flex-start; }
+    .thumb {
+      width: 64px; height: 64px; object-fit: cover; border-radius: 8px;
+      background: #0b0e14; border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .card-title {
+      color: var(--text); font-weight: 700; font-size: 15px;
+      text-decoration: none; line-height: 1.3; display: block;
+    }
+    .card-title:hover { color: var(--amber); text-decoration: underline; }
+    .sku { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .b-target { background: rgba(63,185,80,0.2); color: var(--green); border: 1px solid var(--green); }
+    .b-drop { background: rgba(88,166,255,0.2); color: var(--blue); border: 1px solid var(--blue); }
+    .b-low { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid var(--amber); }
+    .b-oos { background: rgba(248,81,73,0.2); color: var(--red); border: 1px solid var(--red); }
+
+    .price-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      background: var(--card); border-radius: 8px; padding: 10px;
+    }
+    .p-cell span { display: block; font-size: 11px; color: var(--muted); }
+    .p-cell strong { font-size: 14px; }
+    .p-now strong { font-size: 17px; color: var(--green); }
+
+    .chart-wrap { position: relative; height: 110px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); padding: 6px; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .chart-tip {
+      position: absolute; top: 6px; right: 8px; font-size: 11px; color: var(--amber);
+      background: rgba(13,17,23,0.88); padding: 2px 6px; border-radius: 4px; pointer-events: none;
+    }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>4WD Supacentre Daily Price Tracker</h1>
+      <div id="lastUpdated" class="subtitle">Loading prices...</div>
+    </div>
+    <div class="controls">
+      <input id="searchBox" type="search" placeholder="Filter products..." />
+      <button class="tab-btn active" data-filter="all">All</button>
+      <button class="tab-btn" data-filter="target_hit">Target Hit</button>
+      <button class="tab-btn" data-filter="dropped">Dropped</button>
+      <button class="tab-btn" data-filter="at_low">At All-Time Low</button>
+    </div>
+  </header>
+
+  <section class="summary" id="summary"></section>
+  <main class="grid" id="grid"></main>
+
+  <script>
+    const fmt = (n) => (typeof n === "number" ? "$" + n.toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—");
+    let allItems = [];
+    let currentFilter = "all";
+
+    function drawChart(canvas, tipEl, history, target) {
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(200, rect.width * dpr);
+      canvas.height = Math.max(80, rect.height * dpr);
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!history || history.length === 0) {
+        ctx.fillStyle = "#8b949e";
+        ctx.font = "12px system-ui";
+        ctx.fillText("Waiting for history...", 10, h / 2);
+        return;
+      }
+
+      const prices = history.map((p) => p.price);
+      if (target) prices.push(target);
+      const min = Math.min(...prices) * 0.96;
+      const max = Math.max(...prices) * 1.04 || 1;
+      const pad = 10;
+
+      const xFor = (i) => history.length === 1 ? w / 2 : pad + (i / (history.length - 1)) * (w - pad * 2);
+      const yFor = (val) => h - pad - ((val - min) / (max - min || 1)) * (h - pad * 2);
+
+      if (target) {
+        const ty = yFor(target);
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "#3fb950";
+        ctx.beginPath();
+        ctx.moveTo(pad, ty);
+        ctx.lineTo(w - pad, ty);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      history.forEach((pt, idx) => {
+        const x = xFor(idx);
+        const y = yFor(pt.price);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      history.forEach((pt, idx) => {
+        const x = xFor(idx);
+        const y = yFor(pt.price);
+        ctx.fillStyle = idx === history.length - 1 ? "#3fb950" : "#f59e0b";
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const latest = history[history.length - 1];
+      tipEl.textContent = `${latest.date}: ${fmt(latest.price)}`;
+
+      canvas.onmousemove = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        const mx = ev.clientX - r.left;
+        let best = history[0];
+        let bestDist = Infinity;
+        history.forEach((pt, idx) => {
+          const d = Math.abs(xFor(idx) - mx);
+          if (d < bestDist) { bestDist = d; best = pt; }
+        });
+        tipEl.textContent = `${best.date}: ${fmt(best.price)}`;
+      };
+    }
+
+    function render() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const filtered = allItems.filter((item) => {
+        if (q && !(item.name || "").toLowerCase().includes(q) && !(item.sku || "").toLowerCase().includes(q)) {
+          return false;
+        }
+        if (currentFilter === "target_hit") return item.status === "target_hit";
+        if (currentFilter === "dropped") return item.status === "dropped";
+        if (currentFilter === "at_low") return item.current_price && item.current_price <= item.lowest_price;
+        return true;
+      });
+
+      const grid = document.getElementById("grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">No matching products found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = `card ${item.status || ""}`;
+        const atLow = item.current_price && item.lowest_price && item.current_price <= item.lowest_price;
+
+        const badges = [
+          item.status === "target_hit" ? `<span class="badge b-target">Target Hit</span>` : "",
+          item.status === "dropped" ? `<span class="badge b-drop">Dropped Today</span>` : "",
+          atLow ? `<span class="badge b-low">All-Time Low</span>` : "",
+          item.in_stock === false ? `<span class="badge b-oos">Out of Stock</span>` : "",
+        ].join("");
+
+        card.innerHTML = `
+          <div class="card-head">
+            ${item.image ? `<img class="thumb" src="${item.image}" alt="" loading="lazy" />` : `<div class="thumb"></div>`}
+            <div>
+              <a class="card-title" href="${item.url}" target="_blank" rel="noopener">${item.name || item.url}</a>
+              <div class="sku">${item.sku ? `SKU: ${item.sku} · ` : ""}Checked: ${item.last_checked || "—"}</div>
+              <div class="badges">${badges}</div>
+            </div>
+          </div>
+          <div class="price-row">
+            <div class="p-cell p-now"><span>Current</span><strong>${fmt(item.current_price)}</strong></div>
+            <div class="p-cell"><span>Target</span><strong>${fmt(item.target_price)}</strong></div>
+            <div class="p-cell"><span>Lowest</span><strong>${fmt(item.lowest_price)}</strong></div>
+            <div class="p-cell"><span>Highest</span><strong>${fmt(item.highest_price)}</strong></div>
+          </div>
+          <div class="chart-wrap">
+            <canvas></canvas>
+            <div class="chart-tip"></div>
+          </div>
+        `;
+        grid.appendChild(card);
+        const canvas = card.querySelector("canvas");
+        const tipEl = card.querySelector(".chart-tip");
+        requestAnimationFrame(() => drawChart(canvas, tipEl, item.history || [], item.target_price));
+      });
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch(`./prices.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("prices.json not generated yet");
+        const data = await res.json();
+        allItems = data.items || [];
+        document.getElementById("lastUpdated").textContent = `Last updated: ${data.updated_at || "Unknown"}`;
+
+        const targetHits = allItems.filter((i) => i.status === "target_hit").length;
+        const dropped = allItems.filter((i) => i.status === "dropped").length;
+        const atLow = allItems.filter((i) => i.current_price && i.current_price <= i.lowest_price).length;
+
+        document.getElementById("summary").innerHTML = `
+          <div class="stat-box"><div class="stat-label">Tracked Products</div><div class="stat-val">${allItems.length}</div></div>
+          <div class="stat-box"><div class="stat-label">Target Hits</div><div class="stat-val" style="color:var(--green)">${targetHits}</div></div>
+          <div class="stat-box"><div class="stat-label">Dropped Today</div><div class="stat-val" style="color:var(--blue)">${dropped}</div></div>
+          <div class="stat-box"><div class="stat-label">At All-Time Low</div><div class="stat-val" style="color:var(--amber)">${atLow}</div></div>
+        `;
+        render();
+      } catch (err) {
+        document.getElementById("lastUpdated").textContent = "No price snapshot yet.";
+        document.getElementById("grid").innerHTML = `<div class="empty">Run <code>python watcher.py</code> or trigger the GitHub Action to generate <code>docs/prices.json</code>.</div>`;
+      }
+    }
+
+    document.getElementById("searchBox").addEventListener("input", render);
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    boot();
+  </script>
+</body>
+</html>
