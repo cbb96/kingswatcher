@@ -1,37 +1,47 @@
 {
-  "updated_at": "2026-11-28 01:00 PM AWST",
+  "updated_at": "2026-11-28 01:14 PM AWST",
   "items": [
     {
-      "url": "https://www.4wdsupacentre.com.au/kings-12v-120ah-deep-cycle-lithium-lifepo4-battery.html",
-      "name": "Kings 12V 120Ah Lithium Battery",
+      "url": "https://www.4wdsupacentre.com.au/kings-200ah-lithium-lifepo4-battery-quality-integrated-bms-2000-plus-cycles-long-life.html",
+      "name": "Kings 12V 200Ah Deep Cycle Lithium LiFePO4 Battery",
       "sku": "",
-      "image": "",
-      "target_price": 270.0,
-      "current_price": null,
+      "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-batlith200_01-1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "target_price": null,
+      "current_price": 429.0,
       "previous_price": null,
-      "initial_price": null,
-      "lowest_price": null,
-      "highest_price": null,
-      "in_stock": null,
-      "last_checked": "2026-11-28 01:00 PM AWST",
-      "status": "error",
-      "history": []
+      "initial_price": 429.0,
+      "lowest_price": 429.0,
+      "highest_price": 429.0,
+      "in_stock": true,
+      "last_checked": "2026-11-28 01:14 PM AWST",
+      "status": "unchanged",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "price": 429.0
+        }
+      ]
     },
     {
-      "url": "https://www.4wdsupacentre.com.au/kings-big-daddy-deluxe-double-swag.html",
-      "name": "Kings Big Daddy Deluxe Double Swag",
+      "url": "https://www.4wdsupacentre.com.au/kings-200ah-lithium-batbase-batlid-250a.html",
+      "name": "Kings 200Ah LiFePO4 Lithium Battery/BatBase + BatLid 250A",
       "sku": "",
-      "image": "",
+      "image": "https://sc-prod.4wdsc.com/media/catalog/product/s/c/sc-co-bbl200-bl250.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": 250.0,
-      "current_price": null,
+      "current_price": 1048.0,
       "previous_price": null,
-      "initial_price": null,
-      "lowest_price": null,
-      "highest_price": null,
-      "in_stock": null,
-      "last_checked": "2026-11-28 01:00 PM AWST",
-      "status": "error",
-      "history": []
+      "initial_price": 1048.0,
+      "lowest_price": 1048.0,
+      "highest_price": 1048.0,
+      "in_stock": true,
+      "last_checked": "2026-11-28 01:14 PM AWST",
+      "status": "unchanged",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "price": 1048.0
+        }
+      ]
     }
   ]
 }
