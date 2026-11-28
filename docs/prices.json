@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-11-28 01:00 PM AWST",
+  "items": [
+    {
+      "url": "https://www.4wdsupacentre.com.au/kings-12v-120ah-deep-cycle-lithium-lifepo4-battery.html",
+      "name": "Kings 12V 120Ah Lithium Battery",
+      "sku": "",
+      "image": "",
+      "target_price": 270.0,
+      "current_price": null,
+      "previous_price": null,
+      "initial_price": null,
+      "lowest_price": null,
+      "highest_price": null,
+      "in_stock": null,
+      "last_checked": "2026-11-28 01:00 PM AWST",
+      "status": "error",
+      "history": []
+    },
+    {
+      "url": "https://www.4wdsupacentre.com.au/kings-big-daddy-deluxe-double-swag.html",
+      "name": "Kings Big Daddy Deluxe Double Swag",
+      "sku": "",
+      "image": "",
+      "target_price": 250.0,
+      "current_price": null,
+      "previous_price": null,
+      "initial_price": null,
+      "lowest_price": null,
+      "highest_price": null,
+      "in_stock": null,
+      "last_checked": "2026-11-28 01:00 PM AWST",
+      "status": "error",
+      "history": []
+    }
+  ]
+}
