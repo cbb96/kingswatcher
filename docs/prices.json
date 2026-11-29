@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28 02:16 PM AWST",
+  "updated_at": "2026-11-29 11:17 AM AWST",
   "items": [
     {
       "url": "https://www.4wdsupacentre.com.au/kings-200ah-lithium-lifepo4-battery-quality-integrated-bms-2000-plus-cycles-long-life.html",
@@ -13,11 +13,15 @@
       "lowest_price": 429.0,
       "highest_price": 429.0,
       "in_stock": true,
-      "last_checked": "2026-11-28 02:16 PM AWST",
+      "last_checked": "2026-11-29 11:17 AM AWST",
       "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
+          "price": 429.0
+        },
+        {
+          "date": "2026-11-29",
           "price": 429.0
         }
       ]
@@ -34,11 +38,15 @@
       "lowest_price": 799.0,
       "highest_price": 799.0,
       "in_stock": true,
-      "last_checked": "2026-11-28 02:16 PM AWST",
+      "last_checked": "2026-11-29 11:17 AM AWST",
       "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
+          "price": 799.0
+        },
+        {
+          "date": "2026-11-29",
           "price": 799.0
         }
       ]
@@ -55,11 +63,15 @@
       "lowest_price": 269.0,
       "highest_price": 269.0,
       "in_stock": true,
-      "last_checked": "2026-11-28 02:16 PM AWST",
+      "last_checked": "2026-11-29 11:17 AM AWST",
       "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
+          "price": 269.0
+        },
+        {
+          "date": "2026-11-29",
           "price": 269.0
         }
       ]
@@ -76,11 +88,15 @@
       "lowest_price": 146.96,
       "highest_price": 146.96,
       "in_stock": true,
-      "last_checked": "2026-11-28 02:16 PM AWST",
+      "last_checked": "2026-11-29 11:17 AM AWST",
       "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
+          "price": 146.96
+        },
+        {
+          "date": "2026-11-29",
           "price": 146.96
         }
       ]
@@ -97,11 +113,15 @@
       "lowest_price": 449.0,
       "highest_price": 449.0,
       "in_stock": true,
-      "last_checked": "2026-11-28 02:16 PM AWST",
+      "last_checked": "2026-11-29 11:17 AM AWST",
       "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
+          "price": 449.0
+        },
+        {
+          "date": "2026-11-29",
           "price": 449.0
         }
       ]
@@ -113,16 +133,20 @@
       "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-aircon5200_01_thumbnail.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": null,
       "current_price": 599.0,
-      "previous_price": null,
+      "previous_price": 599.0,
       "initial_price": 599.0,
       "lowest_price": 599.0,
       "highest_price": 599.0,
       "in_stock": true,
-      "last_checked": "2026-11-28 02:16 PM AWST",
+      "last_checked": "2026-11-29 11:17 AM AWST",
       "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
+          "price": 599.0
+        },
+        {
+          "date": "2026-11-29",
           "price": 599.0
         }
       ]
