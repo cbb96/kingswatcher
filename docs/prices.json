@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03 03:16 AM AWST",
+  "updated_at": "2026-12-04 06:55 AM AWST",
   "items": [
     {
       "url": "https://www.4wdsupacentre.com.au/kings-200ah-lithium-lifepo4-battery-quality-integrated-bms-2000-plus-cycles-long-life.html",
@@ -8,13 +8,13 @@
       "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-batlith200_01-1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": null,
       "current_price": 849.0,
-      "previous_price": 429.0,
+      "previous_price": 849.0,
       "initial_price": 429.0,
       "lowest_price": 429.0,
       "highest_price": 849.0,
       "in_stock": true,
-      "last_checked": "2026-12-03 03:16 AM AWST",
-      "status": "rose",
+      "last_checked": "2026-12-04 06:55 AM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -35,6 +35,10 @@
         {
           "date": "2026-12-03",
           "price": 849.0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 849.0
         }
       ]
     },
@@ -45,13 +49,13 @@
       "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akpep-inv2000w_01_thumbnail_v3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": null,
       "current_price": 499.0,
-      "previous_price": 799.0,
+      "previous_price": 499.0,
       "initial_price": 799.0,
       "lowest_price": 499.0,
       "highest_price": 799.0,
       "in_stock": true,
-      "last_checked": "2026-12-03 03:16 AM AWST",
-      "status": "dropped",
+      "last_checked": "2026-12-04 06:55 AM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -72,6 +76,10 @@
         {
           "date": "2026-12-03",
           "price": 499.0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 499.0
         }
       ]
     },
@@ -81,13 +89,13 @@
       "sku": "",
       "image": "https://sc-prod.4wdsc.com/media/catalog/product/s/c/sc-co-inv2000-invcab.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": null,
-      "current_price": 309.15,
-      "previous_price": 269.0,
+      "current_price": 326.4,
+      "previous_price": 309.15,
       "initial_price": 269.0,
       "lowest_price": 269.0,
-      "highest_price": 309.15,
+      "highest_price": 326.4,
       "in_stock": true,
-      "last_checked": "2026-12-03 03:16 AM AWST",
+      "last_checked": "2026-12-04 06:55 AM AWST",
       "status": "rose",
       "history": [
         {
@@ -109,6 +117,10 @@
         {
           "date": "2026-12-03",
           "price": 309.15
+        },
+        {
+          "date": "2026-12-04",
+          "price": 326.4
         }
       ]
     },
@@ -119,13 +131,13 @@
       "image": "https://sc-prod.4wdsc.com/media/catalog/product/s/c/sc-co-90dlpm-plugnplay.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": null,
       "current_price": 148.95,
-      "previous_price": 146.96,
+      "previous_price": 148.95,
       "initial_price": 146.96,
       "lowest_price": 146.96,
       "highest_price": 148.95,
       "in_stock": true,
-      "last_checked": "2026-12-03 03:16 AM AWST",
-      "status": "rose",
+      "last_checked": "2026-12-04 06:55 AM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -146,6 +158,10 @@
         {
           "date": "2026-12-03",
           "price": 148.95
+        },
+        {
+          "date": "2026-12-04",
+          "price": 148.95
         }
       ]
     },
@@ -156,13 +172,13 @@
       "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-bblid250a_01_thumbnail_4.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
       "target_price": null,
       "current_price": 649.0,
-      "previous_price": 449.0,
+      "previous_price": 649.0,
       "initial_price": 449.0,
       "lowest_price": 449.0,
       "highest_price": 649.0,
       "in_stock": true,
-      "last_checked": "2026-12-03 03:16 AM AWST",
-      "status": "rose",
+      "last_checked": "2026-12-04 06:55 AM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -183,6 +199,10 @@
         {
           "date": "2026-12-03",
           "price": 649.0
+        },
+        {
+          "date": "2026-12-04",
+          "price": 649.0
         }
       ]
     },
@@ -198,7 +218,7 @@
       "lowest_price": 599.0,
       "highest_price": 599.0,
       "in_stock": true,
-      "last_checked": "2026-12-03 03:16 AM AWST",
+      "last_checked": "2026-12-04 06:55 AM AWST",
       "status": "unchanged",
       "history": [
         {
@@ -219,6 +239,10 @@
         },
         {
           "date": "2026-12-03",
+          "price": 599.0
+        },
+        {
+          "date": "2026-12-04",
           "price": 599.0
         }
       ]
