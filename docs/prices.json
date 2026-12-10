@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-09 04:40 PM AWST",
+  "updated_at": "2026-12-10 08:08 PM AWST",
   "items": [
     {
       "url": "https://www.4wdsupacentre.com.au/kings-200ah-lithium-lifepo4-battery-quality-integrated-bms-2000-plus-cycles-long-life.html",
-      "name": "Kings 12V 200Ah Deep Cycle Lithium LiFePO4 Battery",
-      "sku": "",
-      "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-batlith200_01-1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "name": "Kings 12V 200Ah Deep Cycle Lithium LiFePO4 Battery | Quality integrated BMS | Long Life",
+      "sku": "AKEP-BATLITH200_01",
+      "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/akep-batlith200_01-1.jpg?v=1796774879&width=1200",
       "target_price": null,
       "current_price": 849.0,
       "previous_price": 849.0,
@@ -13,8 +13,8 @@
       "lowest_price": 429.0,
       "highest_price": 849.0,
       "in_stock": true,
-      "last_checked": "2026-12-08 05:04 PM AWST",
-      "status": "error",
+      "last_checked": "2026-12-10 08:08 PM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -54,6 +54,10 @@
         },
         {
           "date": "2026-12-08",
+          "price": 849.0
+        },
+        {
+          "date": "2026-12-10",
           "price": 849.0
         }
       ]
@@ -61,17 +65,17 @@
     {
       "url": "https://www.4wdsupacentre.com.au/premium-2000w-inverter.html",
       "name": "Kings Plus 2000W Pure Sine Wave Inverter",
-      "sku": "",
-      "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akpep-inv2000w_01_thumbnail_v3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "sku": "AKPEP-INV2000W_01",
+      "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/akpep-inv2000w_01_thumbnail_v3.png?v=1796775448&width=1200",
       "target_price": null,
-      "current_price": 499.0,
+      "current_price": 399.0,
       "previous_price": 499.0,
       "initial_price": 799.0,
-      "lowest_price": 499.0,
+      "lowest_price": 399.0,
       "highest_price": 799.0,
       "in_stock": true,
-      "last_checked": "2026-12-08 05:04 PM AWST",
-      "status": "error",
+      "last_checked": "2026-12-10 08:08 PM AWST",
+      "status": "dropped",
       "history": [
         {
           "date": "2026-11-28",
@@ -112,23 +116,27 @@
         {
           "date": "2026-12-08",
           "price": 499.0
+        },
+        {
+          "date": "2026-12-10",
+          "price": 399.0
         }
       ]
     },
     {
       "url": "https://www.4wdsupacentre.com.au/2000w-pure-sine-wave-inverter-inverter-power-cables.html",
       "name": "Kings 2000W Pure Sine Wave Inverter + Inverter Power Cables",
-      "sku": "",
-      "image": "https://sc-prod.4wdsc.com/media/catalog/product/s/c/sc-co-inv2000-invcab.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "sku": "SC-CO-INV2000-INVCAB",
+      "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/sc-co-inv2000-invcab.jpg?v=1796778006&width=1200",
       "target_price": null,
-      "current_price": 268.95,
-      "previous_price": 326.4,
+      "current_price": 309.15,
+      "previous_price": 268.95,
       "initial_price": 269.0,
       "lowest_price": 268.95,
       "highest_price": 326.4,
       "in_stock": true,
-      "last_checked": "2026-12-08 05:04 PM AWST",
-      "status": "error",
+      "last_checked": "2026-12-10 08:08 PM AWST",
+      "status": "rose",
       "history": [
         {
           "date": "2026-11-28",
@@ -169,14 +177,18 @@
         {
           "date": "2026-12-08",
           "price": 268.95
+        },
+        {
+          "date": "2026-12-10",
+          "price": 309.15
         }
       ]
     },
     {
       "url": "https://www.4wdsupacentre.com.au/9-lethal-driving-lights-plug-n-play-wiring-harness-kit.html",
       "name": "Kings 9\" Lethal driving lights + Plug N Play Wiring Harness",
-      "sku": "",
-      "image": "https://sc-prod.4wdsc.com/media/catalog/product/s/c/sc-co-90dlpm-plugnplay.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "sku": "SC-CO-90DLPM-PLUGNPLAY",
+      "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/sc-co-90dlpm-plugnplay.jpg?v=1796779124&width=1200",
       "target_price": null,
       "current_price": 148.95,
       "previous_price": 148.95,
@@ -184,8 +196,8 @@
       "lowest_price": 146.96,
       "highest_price": 148.95,
       "in_stock": true,
-      "last_checked": "2026-12-08 05:04 PM AWST",
-      "status": "error",
+      "last_checked": "2026-12-10 08:08 PM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -225,6 +237,10 @@
         },
         {
           "date": "2026-12-08",
+          "price": 148.95
+        },
+        {
+          "date": "2026-12-10",
           "price": 148.95
         }
       ]
@@ -232,8 +248,8 @@
     {
       "url": "https://www.4wdsupacentre.com.au/batlid-250a.html",
       "name": "Kings BatLid 250A",
-      "sku": "",
-      "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-bblid250a_01_thumbnail_4.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "sku": "AKEP-BBLID250A_01",
+      "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/akep-bblid250a_01_thumbnail_4.jpg?v=1796775383&width=1200",
       "target_price": null,
       "current_price": 649.0,
       "previous_price": 649.0,
@@ -241,8 +257,8 @@
       "lowest_price": 449.0,
       "highest_price": 649.0,
       "in_stock": true,
-      "last_checked": "2026-12-08 05:04 PM AWST",
-      "status": "error",
+      "last_checked": "2026-12-10 08:08 PM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -282,6 +298,10 @@
         },
         {
           "date": "2026-12-08",
+          "price": 649.0
+        },
+        {
+          "date": "2026-12-10",
           "price": 649.0
         }
       ]
@@ -289,8 +309,8 @@
     {
       "url": "https://www.4wdsupacentre.com.au/portable-air-conditioner.html",
       "name": "Kings Portable Air Conditioner",
-      "sku": "",
-      "image": "https://sc-prod.4wdsc.com/media/catalog/product/a/k/akep-aircon5200_01_thumbnail.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=",
+      "sku": "AKEP-AIRCON5200_01",
+      "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/akep-aircon5200_01_thumbnail.jpg?v=1796775506&width=1200",
       "target_price": null,
       "current_price": 599.0,
       "previous_price": 599.0,
@@ -298,8 +318,8 @@
       "lowest_price": 599.0,
       "highest_price": 599.0,
       "in_stock": true,
-      "last_checked": "2026-12-08 05:04 PM AWST",
-      "status": "error",
+      "last_checked": "2026-12-10 08:08 PM AWST",
+      "status": "unchanged",
       "history": [
         {
           "date": "2026-11-28",
@@ -339,6 +359,10 @@
         },
         {
           "date": "2026-12-08",
+          "price": 599.0
+        },
+        {
+          "date": "2026-12-10",
           "price": 599.0
         }
       ]
