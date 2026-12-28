@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 11:31 AM AWST",
+  "updated_at": "2026-12-28 11:57 AM AWST",
   "items": [
     {
       "url": "https://www.4wdsupacentre.com.au/kings-200ah-lithium-lifepo4-battery-quality-integrated-bms-2000-plus-cycles-long-life.html",
@@ -13,7 +13,7 @@
       "lowest_price": 429.0,
       "highest_price": 849.0,
       "in_stock": true,
-      "last_checked": "2026-12-27 11:31 AM AWST",
+      "last_checked": "2026-12-28 11:57 AM AWST",
       "status": "unchanged",
       "history": [
         {
@@ -122,6 +122,10 @@
         },
         {
           "date": "2026-12-27",
+          "price": 429.0
+        },
+        {
+          "date": "2026-12-28",
           "price": 429.0
         }
       ]
@@ -138,7 +142,7 @@
       "lowest_price": 399.0,
       "highest_price": 799.0,
       "in_stock": true,
-      "last_checked": "2026-12-27 11:31 AM AWST",
+      "last_checked": "2026-12-28 11:57 AM AWST",
       "status": "unchanged",
       "history": [
         {
@@ -248,6 +252,10 @@
         {
           "date": "2026-12-27",
           "price": 399.0
+        },
+        {
+          "date": "2026-12-28",
+          "price": 399.0
         }
       ]
     },
@@ -257,14 +265,14 @@
       "sku": "SC-CO-INV2000-INVCAB",
       "image": "https://www.4wdsupacentre.com.au/cdn/shop/files/sc-co-inv2000-invcab.jpg?v=1796778006&width=1200",
       "target_price": null,
-      "current_price": 238.95,
-      "previous_price": 256.2,
+      "current_price": 256.2,
+      "previous_price": 238.95,
       "initial_price": 269.0,
       "lowest_price": 198.0,
       "highest_price": 326.4,
       "in_stock": true,
-      "last_checked": "2026-12-27 11:31 AM AWST",
-      "status": "dropped",
+      "last_checked": "2026-12-28 11:57 AM AWST",
+      "status": "rose",
       "history": [
         {
           "date": "2026-11-28",
@@ -373,6 +381,10 @@
         {
           "date": "2026-12-27",
           "price": 238.95
+        },
+        {
+          "date": "2026-12-28",
+          "price": 256.2
         }
       ]
     },
@@ -388,7 +400,7 @@
       "lowest_price": 128.95,
       "highest_price": 148.95,
       "in_stock": true,
-      "last_checked": "2026-12-27 11:31 AM AWST",
+      "last_checked": "2026-12-28 11:57 AM AWST",
       "status": "unchanged",
       "history": [
         {
@@ -497,6 +509,10 @@
         },
         {
           "date": "2026-12-27",
+          "price": 128.95
+        },
+        {
+          "date": "2026-12-28",
           "price": 128.95
         }
       ]
@@ -513,7 +529,7 @@
       "lowest_price": 449.0,
       "highest_price": 649.0,
       "in_stock": true,
-      "last_checked": "2026-12-27 11:31 AM AWST",
+      "last_checked": "2026-12-28 11:57 AM AWST",
       "status": "unchanged",
       "history": [
         {
@@ -622,6 +638,10 @@
         },
         {
           "date": "2026-12-27",
+          "price": 649.0
+        },
+        {
+          "date": "2026-12-28",
           "price": 649.0
         }
       ]
@@ -638,7 +658,7 @@
       "lowest_price": 599.0,
       "highest_price": 599.0,
       "in_stock": true,
-      "last_checked": "2026-12-27 11:31 AM AWST",
+      "last_checked": "2026-12-28 11:57 AM AWST",
       "status": "unchanged",
       "history": [
         {
@@ -747,6 +767,10 @@
         },
         {
           "date": "2026-12-27",
+          "price": 599.0
+        },
+        {
+          "date": "2026-12-28",
           "price": 599.0
         }
       ]
