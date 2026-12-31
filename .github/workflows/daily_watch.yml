@@ -1,51 +1,48 @@
-name: Daily 4WD Supacentre Price Check
+name: Update prices
 
 on:
   schedule:
-    # 00:00 UTC = 8:00 AM AWST (Perth) / 11:00 AM AEDT every day
-    - cron: "0 0 * * *"
+    # Every 3 hours. Minute 23 avoids the top of the hour, when GitHub's queue is
+    # busiest and scheduled jobs start hours late.
+    - cron: "23 */3 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - "watchlist.json"
+      - "watcher.py"
+      - ".github/workflows/daily_watch.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: daily-price-watch
+  group: price-watch
   cancel-in-progress: false
 
 jobs:
-  check-prices:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
-        run: |
-          pip install requests beautifulsoup4 playwright
-          playwright install chromium
-
-      - name: Run price watcher
+      - name: Check prices
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python watcher.py
+        run: python -u watcher.py
 
-      - name: Commit updated prices
+      - name: Save prices
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/prices.json
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: update 4WD Supacentre prices"
-            git pull --rebase
-            git push
-          fi
+          git add docs
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: update prices"
+          git pull --rebase
+          git push

@@ -1,297 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>4WD Supacentre Daily Price Tracker</title>
-  <style>
-    :root {
-      --bg: #0d1117;
-      --panel: #161b22;
-      --card: #1c222b;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --amber: #f59e0b;
-      --green: #3fb950;
-      --blue: #58a6ff;
-      --red: #f85149;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-    header {
-      background: var(--panel); border-bottom: 1px solid var(--border);
-      padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 14px;
-      align-items: center; justify-content: space-between;
-    }
-    h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
-    .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input[type="search"] {
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; font-size: 14px; width: 240px;
-    }
-    .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--amber); color: #111; border-color: var(--amber); }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kingswatcher</title>
+<meta name="description" content="Search 4WD Supacentre products and watch their prices.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23a63d1f'/><path d='M6 10h8v7h6v6h6' fill='none' stroke='white' stroke-width='3'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f1f3f0; --surface: #fff; --line: #d5dad3; --ink: #1c231f; --muted: #5b665f;
+  --dirt: #a63d1f; --on-dirt: #fff; --down: #17693f; --up: #a63d1f; --img: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151a17; --surface: #1e2521; --line: #343e38; --ink: #e8ece8; --muted: #a0aca4;
+    --dirt: #ec8a63; --on-dirt: #21110a; --down: #6fce9a; --up: #ec8a63;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 Barlow, system-ui, sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--dirt); outline-offset: 2px; }
+.wrap { max-width: 940px; margin: 0 auto; padding: 0 16px; }
 
-    .summary {
-      max-width: 1280px; margin: 18px auto 0; padding: 0 20px;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
-    }
-    .stat-box {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 10px; padding: 14px 16px;
-    }
-    .stat-label { font-size: 12px; color: var(--muted); }
-    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+.top { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; padding: 20px 0 14px; }
+h1, h2 { font-family: "Barlow Semi Condensed", Barlow, system-ui, sans-serif; font-weight: 700; margin: 0; }
+h1 { font-size: 28px; line-height: 1.1; }
+#status { color: var(--muted); font-size: 14px; }
+#status.stale { color: var(--up); font-weight: 600; }
+#status a { color: inherit; }
 
-    .grid {
-      max-width: 1280px; margin: 18px auto 40px; padding: 0 20px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
-    }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .card.target_hit { border-color: var(--green); box-shadow: 0 0 0 1px rgba(63,185,80,0.3); }
-    .card.dropped { border-color: var(--blue); }
-    .card-head { display: flex; gap: 12px; align-items: flex-start; }
-    .thumb {
-      width: 64px; height: 64px; object-fit: cover; border-radius: 8px;
-      background: #0b0e14; border: 1px solid var(--border); flex-shrink: 0;
-    }
-    .card-title {
-      color: var(--text); font-weight: 700; font-size: 15px;
-      text-decoration: none; line-height: 1.3; display: block;
-    }
-    .card-title:hover { color: var(--amber); text-decoration: underline; }
-    .sku { font-size: 11px; color: var(--muted); margin-top: 4px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .badge {
-      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      text-transform: uppercase;
-    }
-    .b-target { background: rgba(63,185,80,0.2); color: var(--green); border: 1px solid var(--green); }
-    .b-drop { background: rgba(88,166,255,0.2); color: var(--blue); border: 1px solid var(--blue); }
-    .b-low { background: rgba(245,158,11,0.2); color: var(--amber); border: 1px solid var(--amber); }
-    .b-oos { background: rgba(248,81,73,0.2); color: var(--red); border: 1px solid var(--red); }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 6px 0 0; border-bottom: 1px solid var(--line); }
+#q { width: 100%; height: 54px; padding: 0 16px; font-size: 18px; background: var(--surface); border: 2px solid var(--ink); border-radius: 8px; }
+#q::placeholder { color: var(--muted); opacity: 1; }
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; }
+.tabs { display: flex; gap: 20px; }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 12px 0 9px; font-weight: 600; color: var(--muted); }
+.tabs button[aria-pressed=true] { color: var(--ink); border-color: var(--dirt); }
+.filters { display: flex; gap: 8px; padding: 6px 0; }
+select, .btn { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; min-height: 40px; padding: 0 12px; }
+.btn { font-weight: 600; white-space: nowrap; }
+.btn:hover { border-color: var(--ink); }
+.btn.on { background: var(--dirt); border-color: var(--dirt); color: var(--on-dirt); }
 
-    .price-row {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      background: var(--card); border-radius: 8px; padding: 10px;
-    }
-    .p-cell span { display: block; font-size: 11px; color: var(--muted); }
-    .p-cell strong { font-size: 14px; }
-    .p-now strong { font-size: 17px; color: var(--green); }
+#note { color: var(--muted); margin: 16px 0 10px; }
+#list { list-style: none; margin: 0; padding: 0; }
+#list li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 130px 118px 104px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.pic { width: 72px; height: 72px; object-fit: contain; background: var(--img); border-radius: 6px; display: block; }
+.name { background: none; border: 0; padding: 0; text-align: left; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.name:hover { text-decoration: underline; }
+.meta { color: var(--muted); font-size: 14px; margin-top: 3px; }
+.specs { color: var(--muted); font-size: 14px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.full { margin: 6px 0; color: var(--muted); }
+.watchcell { text-align: right; }
+.money { text-align: right; font-variant-numeric: tabular-nums; }
+.now { font: 700 23px/1.1 "Barlow Semi Condensed", Barlow, sans-serif; }
+.down { color: var(--down); font-weight: 600; } .up { color: var(--up); font-weight: 600; }
+.move { font-size: 14px; margin-top: 2px; }
+.spark { width: 130px; height: 40px; display: block; }
+.spark path, .chart path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#more { display: block; margin: 20px auto; }
+.empty { padding: 40px 0; max-width: 46ch; }
+.empty h2 { font-size: 22px; margin-bottom: 6px; }
+footer { color: var(--muted); font-size: 14px; padding: 28px 0 40px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 
-    .chart-wrap { position: relative; height: 110px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); padding: 6px; }
-    canvas { width: 100%; height: 100%; display: block; }
-    .chart-tip {
-      position: absolute; top: 6px; right: 8px; font-size: 11px; color: var(--amber);
-      background: rgba(13,17,23,0.88); padding: 2px 6px; border-radius: 4px; pointer-events: none;
-    }
-    .empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: var(--muted); }
-  </style>
+dialog { width: min(680px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 22px; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+.dhead { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; }
+.dhead h2 { font-size: 22px; line-height: 1.2; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; margin: 18px 0; }
+.facts dt { color: var(--muted); font-size: 14px; } .facts dd { margin: 0; font-weight: 600; font-size: 18px; font-variant-numeric: tabular-nums; }
+.chart { width: 100%; height: 190px; display: block; touch-action: pan-y; }
+.chart line { stroke: var(--line); vector-effect: non-scaling-stroke; }
+.chart line.target { stroke: var(--down); stroke-dasharray: 5 4; }
+.chart line.cursor { stroke: var(--dirt); }
+#read { min-height: 22px; color: var(--muted); font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 18px; }
+.actions label { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
+.actions input { width: 130px; height: 40px; padding: 0 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+#alerts ol { padding-left: 20px; } #alerts li { margin: 8px 0; }
+
+@media (max-width: 700px) {
+  #list li { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 8px 12px; }
+  .pic { width: 60px; height: 60px; }
+  .sparkcell { display: none; }
+  #list li > div:nth-child(2) { grid-column: 2 / -1; }
+  .money { grid-column: 2; text-align: left; }
+  .move { margin: 0; white-space: nowrap; }
+  .watchcell { grid-column: 3; }
+  .filters { width: 100%; } .filters select { flex: 1; min-width: 0; }
+  #q { font-size: 17px; }
+}
+</style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>4WD Supacentre Daily Price Tracker</h1>
-      <div id="lastUpdated" class="subtitle">Loading prices...</div>
-    </div>
-    <div class="controls">
-      <input id="searchBox" type="search" placeholder="Filter products..." />
-      <button class="tab-btn active" data-filter="all">All</button>
-      <button class="tab-btn" data-filter="target_hit">Target Hit</button>
-      <button class="tab-btn" data-filter="dropped">Dropped</button>
-      <button class="tab-btn" data-filter="at_low">At All-Time Low</button>
-    </div>
+<div class="wrap">
+  <header class="top">
+    <h1>Kingswatcher</h1>
+    <div id="status" role="status">Loading prices…</div>
   </header>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search products or paste a link" aria-label="Search products" autocomplete="off" spellcheck="false">
+    <div class="tools">
+      <nav class="tabs" aria-label="Lists">
+        <button data-view="watch">Watchlist <span id="count"></span></button>
+        <button data-view="drops">Price drops</button>
+        <button data-view="all">All products</button>
+      </nav>
+      <div class="filters" id="filters">
+        <select id="kind" aria-label="Product type">
+          <option value="any">Singles and bundles</option>
+          <option value="single">Singles only</option>
+          <option value="bundle">Bundles only</option>
+        </select>
+        <select id="sort" aria-label="Sort">
+          <option value="best">Best match</option>
+          <option value="cheap">Cheapest first</option>
+          <option value="dear">Dearest first</option>
+          <option value="drop">Biggest drop</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <main>
+    <p id="note" aria-live="polite"></p>
+    <ul id="list"></ul>
+    <button id="more" class="btn" hidden>Show more</button>
+  </main>
+  <footer>
+    <span>Not affiliated with 4WD Supacentre. Check the price on their site before buying.</span>
+    <button class="btn" id="openAlerts">Phone alerts</button>
+  </footer>
+</div>
 
-  <section class="summary" id="summary"></section>
-  <main class="grid" id="grid"></main>
+<dialog id="detail" aria-labelledby="dtitle"></dialog>
 
-  <script>
-    const fmt = (n) => (typeof n === "number" ? "$" + n.toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—");
-    let allItems = [];
-    let currentFilter = "all";
+<dialog id="alerts" aria-labelledby="atitle">
+  <div class="dhead"><h2 id="atitle">Phone alerts</h2><button class="btn" data-close>Close</button></div>
+  <p>Your watchlist is saved in this browser. To get Discord or ntfy alerts, copy it to the repo so the updater can see it.</p>
+  <ol>
+    <li><button class="btn" id="copy">Copy my watchlist</button></li>
+    <li><a href="https://github.com/cbb96/kingswatcher/edit/main/watchlist.json" target="_blank" rel="noopener">Open watchlist.json on GitHub</a>, replace everything in it, and commit.</li>
+  </ol>
+  <p>On another device, load the copy saved in the repo. This replaces the watchlist in this browser.</p>
+  <button class="btn" id="load">Load the saved copy</button>
+  <p id="amsg" role="status"></p>
+</dialog>
 
-    function drawChart(canvas, tipEl, history, target) {
-      const ctx = canvas.getContext("2d");
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(200, rect.width * dpr);
-      canvas.height = Math.max(80, rect.height * dpr);
-      ctx.scale(dpr, dpr);
+<script>
+"use strict";
+const STORE = "https://www.4wdsupacentre.com.au/products/";
+const ACTIONS = "https://github.com/cbb96/kingswatcher/actions/workflows/daily_watch.yml";
+const COLS = ["handle","title","sku","price","prev","low","high","changed","image","in_stock","bundle","missing","since"];
+const KEY = "kingswatcher.watchlist", PAGE = 40, DAY = 86400;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const money = n => n == null ? "–" : "$" + n.toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const day = t => new Date(t * 1000).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
 
-      const w = rect.width;
-      const h = rect.height;
-      ctx.clearRect(0, 0, w, h);
+let items = [], byHandle = new Map(), saved = [], watch = new Map(), status = null;
+let view = "watch", shown = PAGE, openHandle = null, words = null;
+const shards = new Map();
 
-      if (!history || history.length === 0) {
-        ctx.fillStyle = "#8b949e";
-        ctx.font = "12px system-ui";
-        ctx.fillText("Waiting for history...", 10, h / 2);
-        return;
-      }
+/* ---------- data ---------- */
+async function getJson(path) {
+  const res = await fetch(path + "?t=" + (status ? status.updated : Date.now()), { cache: "no-cache" });
+  if (!res.ok) throw new Error(path + " " + res.status);
+  return res.json();
+}
+// Must match shard_of() in watcher.py.
+function shardOf(handle) { let n = 0; for (const c of handle) n += c.codePointAt(0); return n % 64; }
+async function historyOf(handle) {
+  const n = shardOf(handle);
+  if (!shards.has(n)) shards.set(n, getJson(`history/${String(n).padStart(2, "0")}.json`).catch(() => { shards.delete(n); return {}; }));
+  return (await shards.get(n))[handle] || [];
+}
 
-      const prices = history.map((p) => p.price);
-      if (target) prices.push(target);
-      const min = Math.min(...prices) * 0.96;
-      const max = Math.max(...prices) * 1.04 || 1;
-      const pad = 10;
+// "200 Ah" and "200ah" should match, as should 9" and 9 inch.
+function norm(s) {
+  return s.toLowerCase().replace(/(\d)\s*(?:"|”|''|-?inch(?:es)?\b)/g, "$1in ").replace(/(\d),(\d{3})/g, "$1$2")
+    .replace(/[^a-z0-9.]+/g, " ").replace(/(\d)\s+(ah|wh|kw|w|v|a|l|kg|mm|cm|m|in)\b/g, "$1$2").trim();
+}
+function loadCatalog(data) {
+  items = data.items.map(r => {
+    const p = Object.fromEntries(COLS.map((c, i) => [c, r[i]]));
+    const cut = p.title.search(/\s*\|/); // titles run "Name | feature | feature"
+    p.name = cut > 0 ? p.title.slice(0, cut) : p.title;
+    p.specs = cut > 0 ? p.title.slice(cut).replace(/^\s*\|\s*/, "").replace(/\s*\|\s*/g, ", ") : "";
+    p.nameText = " " + norm(p.name);
+    p.text = " " + norm(p.title) + " " + norm(p.sku);
+    p.drop = p.prev && p.price < p.prev ? 1 - p.price / p.prev : 0;
+    return p;
+  });
+  byHandle = new Map(items.map(p => [p.handle, p]));
+  words = null;
+}
 
-      const xFor = (i) => history.length === 1 ? w / 2 : pad + (i / (history.length - 1)) * (w - pad * 2);
-      const yFor = (val) => h - pad - ((val - min) / (max - min || 1)) * (h - pad * 2);
+/* ---------- watchlist, kept in this browser ---------- */
+function readWatch() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return new Map(JSON.parse(raw).map(w => [w.handle, w.target]));
+  } catch {}
+  return null;
+}
+function writeWatch() {
+  try { localStorage.setItem(KEY, JSON.stringify([...watch].map(([handle, target]) => ({ handle, target })))); }
+  catch { $("status").textContent = "This browser is blocking storage, so your watchlist won't be remembered."; }
+}
+function toggleWatch(handle) {
+  if (watch.has(handle)) watch.delete(handle); else watch.set(handle, null);
+  writeWatch(); render();
+  if (openHandle === handle) openDetail(handle);
+}
 
-      if (target) {
-        const ty = yFor(target);
-        ctx.save();
-        ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "#3fb950";
-        ctx.beginPath();
-        ctx.moveTo(pad, ty);
-        ctx.lineTo(w - pad, ty);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      ctx.strokeStyle = "#f59e0b";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      history.forEach((pt, idx) => {
-        const x = xFor(idx);
-        const y = yFor(pt.price);
-        if (idx === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-
-      history.forEach((pt, idx) => {
-        const x = xFor(idx);
-        const y = yFor(pt.price);
-        ctx.fillStyle = idx === history.length - 1 ? "#3fb950" : "#f59e0b";
-        ctx.beginPath();
-        ctx.arc(x, y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      const latest = history[history.length - 1];
-      tipEl.textContent = `${latest.date}: ${fmt(latest.price)}`;
-
-      canvas.onmousemove = (ev) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = ev.clientX - r.left;
-        let best = history[0];
-        let bestDist = Infinity;
-        history.forEach((pt, idx) => {
-          const d = Math.abs(xFor(idx) - mx);
-          if (d < bestDist) { bestDist = d; best = pt; }
-        });
-        tipEl.textContent = `${best.date}: ${fmt(best.price)}`;
-      };
+/* ---------- search ---------- */
+function near(a, b) { // one typo apart
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i)
+    || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+function match(tokens) {
+  return items.filter(p => tokens.every(t => p.text.includes(" " + t) || (t.length > 3 && p.text.includes(t))));
+}
+function search(q) {
+  const link = q.match(/4wdsupacentre\.com\.au\/(?:[^\s?#]*\/)?([^\/\s?#]+)/i);
+  if (link) {
+    const p = byHandle.get(link[1].replace(/\.html?$/i, "").toLowerCase());
+    return p ? [p] : [];
+  }
+  const tokens = norm(q).split(" ").filter(Boolean).map(t => t.length > 4 && !/ss$/.test(t) ? t.replace(/s$/, "") : t);
+  if (!tokens.length) return items.slice();
+  let hits = match(tokens);
+  if (!hits.length) {
+    if (!words) {
+      words = new Map();
+      for (const p of items) for (const w of new Set(p.text.split(" "))) if (w.length > 3) words.set(w, (words.get(w) || 0) + 1);
     }
-
-    function render() {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const filtered = allItems.filter((item) => {
-        if (q && !(item.name || "").toLowerCase().includes(q) && !(item.sku || "").toLowerCase().includes(q)) {
-          return false;
-        }
-        if (currentFilter === "target_hit") return item.status === "target_hit";
-        if (currentFilter === "dropped") return item.status === "dropped";
-        if (currentFilter === "at_low") return item.current_price && item.current_price <= item.lowest_price;
-        return true;
-      });
-
-      const grid = document.getElementById("grid");
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="empty">No matching products found.</div>`;
-        return;
-      }
-
-      grid.innerHTML = "";
-      filtered.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = `card ${item.status || ""}`;
-        const atLow = item.current_price && item.lowest_price && item.current_price <= item.lowest_price;
-
-        const badges = [
-          item.status === "target_hit" ? `<span class="badge b-target">Target Hit</span>` : "",
-          item.status === "dropped" ? `<span class="badge b-drop">Dropped Today</span>` : "",
-          atLow ? `<span class="badge b-low">All-Time Low</span>` : "",
-          item.in_stock === false ? `<span class="badge b-oos">Out of Stock</span>` : "",
-        ].join("");
-
-        card.innerHTML = `
-          <div class="card-head">
-            ${item.image ? `<img class="thumb" src="${item.image}" alt="" loading="lazy" />` : `<div class="thumb"></div>`}
-            <div>
-              <a class="card-title" href="${item.url}" target="_blank" rel="noopener">${item.name || item.url}</a>
-              <div class="sku">${item.sku ? `SKU: ${item.sku} · ` : ""}Checked: ${item.last_checked || "—"}</div>
-              <div class="badges">${badges}</div>
-            </div>
-          </div>
-          <div class="price-row">
-            <div class="p-cell p-now"><span>Current</span><strong>${fmt(item.current_price)}</strong></div>
-            <div class="p-cell"><span>Target</span><strong>${fmt(item.target_price)}</strong></div>
-            <div class="p-cell"><span>Lowest</span><strong>${fmt(item.lowest_price)}</strong></div>
-            <div class="p-cell"><span>Highest</span><strong>${fmt(item.highest_price)}</strong></div>
-          </div>
-          <div class="chart-wrap">
-            <canvas></canvas>
-            <div class="chart-tip"></div>
-          </div>
-        `;
-        grid.appendChild(card);
-        const canvas = card.querySelector("canvas");
-        const tipEl = card.querySelector(".chart-tip");
-        requestAnimationFrame(() => drawChart(canvas, tipEl, item.history || [], item.target_price));
-      });
-    }
-
-    async function boot() {
-      try {
-        const res = await fetch(`./prices.json?t=${Date.now()}`);
-        if (!res.ok) throw new Error("prices.json not generated yet");
-        const data = await res.json();
-        allItems = data.items || [];
-        document.getElementById("lastUpdated").textContent = `Last updated: ${data.updated_at || "Unknown"}`;
-
-        const targetHits = allItems.filter((i) => i.status === "target_hit").length;
-        const dropped = allItems.filter((i) => i.status === "dropped").length;
-        const atLow = allItems.filter((i) => i.current_price && i.current_price <= i.lowest_price).length;
-
-        document.getElementById("summary").innerHTML = `
-          <div class="stat-box"><div class="stat-label">Tracked Products</div><div class="stat-val">${allItems.length}</div></div>
-          <div class="stat-box"><div class="stat-label">Target Hits</div><div class="stat-val" style="color:var(--green)">${targetHits}</div></div>
-          <div class="stat-box"><div class="stat-label">Dropped Today</div><div class="stat-val" style="color:var(--blue)">${dropped}</div></div>
-          <div class="stat-box"><div class="stat-label">At All-Time Low</div><div class="stat-val" style="color:var(--amber)">${atLow}</div></div>
-        `;
-        render();
-      } catch (err) {
-        document.getElementById("lastUpdated").textContent = "No price snapshot yet.";
-        document.getElementById("grid").innerHTML = `<div class="empty">Run <code>python watcher.py</code> or trigger the GitHub Action to generate <code>docs/prices.json</code>.</div>`;
-      }
-    }
-
-    document.getElementById("searchBox").addEventListener("input", render);
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        render();
-      });
+    const fixed = tokens.map(t => {
+      if (t.length < 4 || /\d/.test(t) || match([t]).length) return t;
+      let best = t, n = 0;
+      for (const [w, c] of words) if (c > n && near(t, w)) { best = w; n = c; }
+      return best;
     });
+    hits = match(fixed);
+  }
+  // Singles first, then words in the name itself, then dearer items, so fridges beat fridge covers.
+  const score = p => (p.bundle ? 200 : 0) + (/^part\b/i.test(p.title) ? 150 : 0) + p.name.length / 4 - 25 * Math.log10(p.price)
+    + tokens.reduce((s, t) => s + (p.nameText.includes(" " + t) ? 0 : 50), 0);
+  return hits.map(p => [score(p), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
 
-    boot();
-  </script>
+/* ---------- list ---------- */
+function results() {
+  const q = $("q").value.trim();
+  let list;
+  if (q) list = search(q);
+  else if (view === "watch") return [...watch.keys()].map(h => byHandle.get(h)).filter(Boolean);
+  else if (view === "drops") list = items.filter(p => p.drop > 0 && p.changed > Date.now() / 1000 - 7 * DAY).sort((a, b) => b.drop - a.drop);
+  else list = items.slice().sort((a, b) => a.bundle - b.bundle || a.title.localeCompare(b.title));
+  const kind = $("kind").value, sort = $("sort").value;
+  list = list.filter(p => (kind === "any" || (kind === "bundle") === !!p.bundle) && (p.missing < 2 || q));
+  if (sort === "cheap") list.sort((a, b) => a.price - b.price);
+  if (sort === "dear") list.sort((a, b) => b.price - a.price);
+  if (sort === "drop") list.sort((a, b) => b.drop - a.drop);
+  return list;
+}
+function gone(p) { return p.missing > 1 ? "Not listed right now" : p.in_stock ? "" : "Out of stock"; }
+function moveText(p) {
+  if (!p.prev || p.prev === p.price) return "";
+  const down = p.price < p.prev;
+  return `<div class="move ${down ? "down" : "up"}">${down ? "▼" : "▲"} was ${money(p.prev)}</div>`;
+}
+function row(p) {
+  const target = watch.get(p.handle), on = watch.has(p.handle), meta = [];
+  if (gone(p)) meta.push(`<span class="up">${gone(p)}</span>`);
+  if (target && p.price <= target) meta.push(`<span class="down">Target hit (${money(target)})</span>`);
+  else if (target) meta.push(`Target ${money(target)}`);
+  if (p.low < p.high) meta.push(p.price <= p.low ? `<span class="down">Lowest seen</span>` : `Lowest seen ${money(p.low)}`);
+  if (p.bundle) meta.push("Bundle");
+  const img = p.image ? `<img class="pic" src="${esc(p.image)}?width=144" alt="" loading="lazy" width="72" height="72">` : `<span class="pic"></span>`;
+  return `<li>${img}
+    <div><button class="name" data-open="${esc(p.handle)}">${esc(p.name)}</button>${p.specs ? `<div class="specs">${esc(p.specs)}</div>` : ""}<div class="meta">${meta.join(" · ")}</div></div>
+    <div class="sparkcell" data-spark="${esc(p.handle)}"></div>
+    <div class="money"><div class="now">${money(p.price)}</div>${moveText(p)}</div>
+    <div class="watchcell"><button class="btn ${on ? "on" : ""}" data-watch="${esc(p.handle)}" aria-pressed="${on}" aria-label="${on ? "Stop watching" : "Watch"} ${esc(p.title)}">${on ? "Watching" : "Watch"}</button></div></li>`;
+}
+function empty(title, text) { $("list").innerHTML = `<li class="empty" style="display:block;border:0"><h2>${title}</h2>${text}</li>`; }
+function render() {
+  if (!items.length) return;
+  const q = $("q").value.trim(), list = results(), onWatch = view === "watch" && !q;
+  $("count").textContent = watch.size || "";
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", !q && b.dataset.view === view));
+  $("filters").hidden = onWatch;
+  $("note").textContent = !list.length ? "" : q ? `${list.length.toLocaleString()} ${list.length === 1 ? "match" : "matches"}`
+    : view === "drops" ? `${list.length.toLocaleString()} products dropped in the last 7 days`
+    : view === "all" ? `${list.length.toLocaleString()} products` : "";
+  if (list.length) $("list").innerHTML = list.slice(0, shown).map(row).join("");
+  else if (q) empty("No matches", "Try fewer words, or the size on its own, like 200Ah or 60L.");
+  else if (onWatch) empty("Nothing on your watchlist", "Search for a product above and press Watch.");
+  else empty("No price drops yet", "Drops show here once prices have been checked more than once.");
+  $("more").hidden = list.length <= shown;
+  if (onWatch) document.querySelectorAll("[data-spark]").forEach(async el => {
+    const pts = await historyOf(el.dataset.spark);
+    if (pts.length > 1) el.innerHTML = `<svg class="spark" viewBox="0 0 130 40" preserveAspectRatio="none" aria-hidden="true"><path d="${step(pts, 130, 40, 3).d}"/></svg>`;
+  });
+}
+
+/* ---------- charts: prices hold until they change, so lines are stepped ---------- */
+function step(pts, w, h, pad, target) {
+  const end = Math.max(status.updated, pts[pts.length - 1][0] + 3600), t0 = pts[0][0];
+  const vals = pts.map(p => p[1]).concat(target || []);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const x = t => (t - t0) / (end - t0) * w, y = v => pad + (hi - v) / (hi - lo) * (h - 2 * pad);
+  let d = `M0 ${y(pts[0][1])}`;
+  for (const [t, v] of pts.slice(1)) d += `H${x(t).toFixed(1)}V${y(v).toFixed(1)}`;
+  return { d: d + `H${w}`, x, y, t0, end };
+}
+async function openDetail(handle) {
+  const p = byHandle.get(handle); if (!p) return;
+  openHandle = handle;
+  const pts = await historyOf(handle);
+  if (openHandle !== handle) return;
+  const on = watch.has(handle), target = watch.get(handle), box = $("detail");
+  const g = pts.length ? step(pts, 600, 190, 12, target) : null;
+  box.innerHTML = `
+    <div class="dhead"><h2 id="dtitle">${esc(p.name)}</h2><button class="btn" data-close>Close</button></div>
+    ${p.specs ? `<p class="full">${esc(p.specs)}</p>` : ""}
+    <div class="meta">${[esc(p.sku), gone(p)].filter(Boolean).join(" · ")}</div>
+    <dl class="facts">
+      <div><dt>Now</dt><dd>${money(p.price)}</dd></div>
+      <div><dt>Lowest seen</dt><dd>${money(p.low)}</dd></div>
+      <div><dt>Highest seen</dt><dd>${money(p.high)}</dd></div>
+      <div><dt>Tracked since</dt><dd>${day(p.since)}</dd></div>
+    </dl>
+    ${g ? `<svg class="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Price history from ${money(p.low)} to ${money(p.high)}">
+      <line x1="0" x2="600" y1="189" y2="189"/>${target ? `<line class="target" x1="0" x2="600" y1="${g.y(target)}" y2="${g.y(target)}"/>` : ""}
+      <path d="${g.d}"/><line class="cursor" y1="0" y2="190" visibility="hidden"/></svg>` : ""}
+    <div id="read"></div>
+    <div class="actions">
+      <button class="btn ${on ? "on" : ""}" data-watch="${esc(handle)}" aria-pressed="${on}">${on ? "Watching" : "Watch"}</button>
+      <label>Target price <input id="target" type="number" min="0" step="0.01" inputmode="decimal" value="${target || ""}" placeholder="e.g. ${Math.floor(p.price * .8)}"></label>
+      <a class="btn" href="${STORE}${encodeURIComponent(handle)}" target="_blank" rel="noopener">View at store</a>
+    </div>`;
+  const idle = pts.length > 1 ? `Last changed ${day(p.changed)}` : `No price changes since ${day(p.since)}`;
+  $("read").textContent = idle;
+  if (g) {
+    const svg = box.querySelector(".chart"), cur = svg.querySelector(".cursor");
+    svg.onpointermove = e => {
+      const r = svg.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), t = g.t0 + f * (g.end - g.t0);
+      const at = pts.filter(q => q[0] <= t).pop() || pts[0];
+      cur.setAttribute("x1", f * 600); cur.setAttribute("x2", f * 600); cur.setAttribute("visibility", "visible");
+      $("read").textContent = `${day(t)}: ${money(at[1])}`;
+    };
+    svg.onpointerleave = () => { cur.setAttribute("visibility", "hidden"); $("read").textContent = idle; };
+  }
+  $("target").onchange = e => {
+    const v = parseFloat(e.target.value);
+    watch.set(handle, v > 0 ? v : null); writeWatch(); render(); openDetail(handle);
+  };
+  if (!box.open) box.showModal();
+}
+
+/* ---------- status and self-refresh ---------- */
+function showStatus() {
+  const el = $("status"); if (!status) return;
+  const mins = Math.max(0, Math.round((Date.now() / 1000 - status.updated) / 60)), hrs = Math.round(mins / 60);
+  const ago = mins < 2 ? "just now" : mins < 60 ? `${mins} minutes ago` : hrs < 48 ? `${hrs} hour${hrs === 1 ? "" : "s"} ago` : `${Math.round(hrs / 24)} days ago`;
+  const stale = mins > 12 * 60;
+  el.className = stale ? "stale" : "";
+  el.innerHTML = `Prices checked ${ago}${stale ? `. Updates look stuck, <a href="${ACTIONS}" target="_blank" rel="noopener">check GitHub</a>` : ""}`;
+}
+let busy = false;
+async function refresh() {
+  if (busy) return; busy = true;
+  const old = status;
+  try {
+    status = null;
+    const next = await getJson("status.json");
+    status = next;
+    if (!old || next.updated !== old.updated) {
+      const [catalog, list] = await Promise.all([getJson("catalog.json"), getJson("watch.json")]);
+      shards.clear(); saved = list; loadCatalog(catalog);
+      const mine = readWatch();
+      watch = mine || new Map(saved.map(w => [w.handle, w.target]));
+      render();
+      if ($("detail").open && !$("detail").contains(document.activeElement.closest("input"))) openDetail(openHandle);
+    }
+    showStatus();
+  } catch (err) {
+    status = old;
+    if (old) showStatus();
+    else {
+      $("status").textContent = "";
+      empty("No prices yet", `The first check hasn't finished, or prices couldn't be loaded. <a href="${ACTIONS}" target="_blank" rel="noopener">See the update job</a>. This page keeps trying by itself.`);
+    }
+  }
+  busy = false;
+}
+setInterval(refresh, 5 * 60 * 1000);
+setInterval(showStatus, 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+addEventListener("storage", e => { if (e.key === KEY) { watch = readWatch() || new Map(); render(); } });
+
+/* ---------- events ---------- */
+let timer;
+$("q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { shown = PAGE; render(); }, 120); });
+for (const id of ["kind", "sort"]) $(id).onchange = () => { shown = PAGE; render(); };
+$("more").onclick = () => { shown += PAGE; render(); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.view) { view = b.dataset.view; $("q").value = ""; shown = PAGE; render(); }
+  if (b.dataset.watch) {
+    const h = b.dataset.watch, inDialog = !!b.closest("dialog"); toggleWatch(h);
+    if (!inDialog) [...document.querySelectorAll("#list [data-watch]")].find(x => x.dataset.watch === h)?.focus();
+  }
+  if (b.dataset.open) openDetail(b.dataset.open);
+  if ("close" in b.dataset) b.closest("dialog").close();
+});
+$("detail").addEventListener("close", () => { openHandle = null; });
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+$("openAlerts").onclick = () => { $("amsg").textContent = ""; $("alerts").showModal(); };
+$("copy").onclick = async () => {
+  const text = JSON.stringify([...watch].map(([h, target]) => ({ url: STORE + h, target_price: target, name: byHandle.get(h)?.title || "" })), null, 2);
+  try { await navigator.clipboard.writeText(text); $("amsg").textContent = `Copied ${watch.size} products.`; }
+  catch { $("amsg").textContent = "Your browser blocked copying. Allow clipboard access and try again."; }
+};
+$("load").onclick = () => {
+  watch = new Map(saved.map(w => [w.handle, w.target])); writeWatch(); render();
+  $("amsg").textContent = `Loaded ${watch.size} products.`;
+};
+refresh();
+</script>
 </body>
 </html>
