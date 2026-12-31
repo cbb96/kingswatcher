@@ -358,7 +358,7 @@ function watchedTile(p) {
   return `<li class="watched"><div class="head">${photo(p, 300)}<div>
     <button class="name" data-open="${esc(p.handle)}">${esc(p.name)}</button><div class="now">${money(p.price)}</div>${moveText(p)}</div></div>
     <div class="range">${tag(p) || "<span></span>"}${watchButton(p)}</div>
-    <div data-spark="${esc(p.handle)}"><div class="flat">${money(p.price)} since ${day(p.since)}</div></div></li>`;
+    <div data-spark="${esc(p.handle)}"><div class="flat">${p.prev ? "" : `${money(p.price)} since ${day(p.since)}`}</div></div></li>`;
 }
 function headline(list, q) {
   const n = list.length, many = n.toLocaleString();
